@@ -1,0 +1,129 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ghemud-agentkit"
+dynamic = ["version"]
+description = "A secure, provider-agnostic Python runtime for AI agent tool execution with policies, budgets, approvals, and audit trails."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Yashraj Sachin Ghemud" }]
+maintainers = [{ name = "Yashraj Sachin Ghemud" }]
+keywords = [
+    "ai agents", "agent runtime", "agent security", "agentic ai",
+    "artificial intelligence", "llm tools", "model context protocol",
+    "python ai framework", "secure tool calling", "tool orchestration",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+# Core runtime is intentionally dependency-free. Optional extras pull in adapters.
+dependencies = []
+
+[project.optional-dependencies]
+pydantic = ["pydantic>=2.5"]
+jsonschema = ["jsonschema>=4.19"]
+openai = ["openai>=1.30"]
+mcp = ["mcp>=1.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "build>=1.2",
+    "twine>=6.0",
+    "pydantic>=2.5",
+    "jsonschema>=4.19",
+]
+
+[project.urls]
+Homepage = "https://github.com/yashraj-ghemud/ghemud-agentkit"
+Documentation = "https://github.com/yashraj-ghemud/ghemud-agentkit/tree/main/docs"
+Changelog = "https://github.com/yashraj-ghemud/ghemud-agentkit/blob/main/CHANGELOG.md"
+Issues = "https://github.com/yashraj-ghemud/ghemud-agentkit/issues"
+Source = "https://github.com/yashraj-ghemud/ghemud-agentkit"
+
+[project.scripts]
+ghemud-agentkit = "ghemud_agentkit.cli.main:main"
+
+[tool.hatch.version]
+path = "src/ghemud_agentkit/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghemud_agentkit"]
+artifacts = ["src/ghemud_agentkit/py.typed"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    ".github", "CHANGELOG.md", "CITATION.cff", "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md", "CREDITS.md", "LICENSE", "NOTICE", "README.md",
+    "SECURITY.md", "docs", "examples", "src", "tests",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --strict-markers"
+markers = [
+    "security: security-sensitive behavior tests",
+    "integration: cross-module integration tests",
+    "network: tests that would touch the network (mocked by default)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",       # pycodestyle / pyflakes
+    "I",                 # isort
+    "UP",                # pyupgrade
+    "B",                 # bugbear
+    "C4",                # comprehensions
+    "SIM",               # simplify
+    "RUF",               # ruff-specific
+]
+ignore = [
+    "SIM105", # contextlib.suppress is not always clearer
+    "SIM108", # ternary not always clearer
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"] # assert False is fine in tests
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+follow_imports = "skip"
+warn_unreachable = true
+warn_redundant_casts = true
+disallow_untyped_decorators = true
+show_error_codes = true
+# Optional dependencies: absent in minimal installs — never hard errors.
+[[tool.mypy.overrides]]
+module = ["openai", "openai.*", "mcp", "mcp.*", "jsonschema", "jsonschema.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_decorators = false
+disallow_untyped_defs = false

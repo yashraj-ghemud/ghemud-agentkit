@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Ghemud AgentKit in research or software, please cite it using this metadata."
+title: "Ghemud AgentKit"
+abstract: "A secure, provider-agnostic Python runtime for AI agent tool execution with policies, budgets, approvals, and audit trails."
+type: software
+authors:
+  - family-names: Ghemud
+    given-names: Yashraj Sachin
+repository-code: "https://github.com/yashraj-ghemud/ghemud-agentkit"
+url: "https://github.com/yashraj-ghemud/ghemud-agentkit"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-08-23
+keywords:
+  - AI agents
+  - agent runtime
+  - Python
+  - security
+  - tool calling
