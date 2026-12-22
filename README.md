@@ -1,3 +1,5 @@
+![Tool calls arrive at a checkpoint and are allowed, held for approval or refused](.github/readme-assets/hero.svg)
+
 # Ghemud AgentKit
 
 **A secure, provider-agnostic runtime for AI agents to discover and execute tools — with explicit permissions, budgets, retries, approvals, and a tamper-evident audit trail.**
